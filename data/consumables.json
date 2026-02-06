@@ -1,0 +1,59 @@
+[
+  {
+    "id": "cons-220764",
+    "partNumber": "220764",
+    "name": "Shield",
+    "category": "SHIELD",
+    "materialApplication": "Mild Steel",
+    "amperageRange": "260A",
+    "compatibleTorch": "HPR260XD / HPRXD",
+    "imageUrl": "https://images.hypertherm.com/consumables/shield-illustration.png",
+    "imageLocalPath": "",
+    "unit": "UN",
+    "notes": "Exemplo inicial. Substitua conforme catálogo oficial.",
+    "active": true,
+    "minMaxByLocation": {
+      "loc-almox": {"minQty": 5, "maxQty": 50, "reorderPoint": 10},
+      "loc-plasma": {"minQty": 2, "maxQty": 20, "reorderPoint": 5},
+      "loc-manut": {"minQty": 1, "maxQty": 10, "reorderPoint": 3}
+    }
+  },
+  {
+    "id": "cons-220354",
+    "partNumber": "220354",
+    "name": "Nozzle",
+    "category": "NOZZLE",
+    "materialApplication": "Mild Steel",
+    "amperageRange": "260A",
+    "compatibleTorch": "HPR260XD / HPRXD",
+    "imageUrl": "https://images.hypertherm.com/consumables/nozzle-illustration.png",
+    "imageLocalPath": "",
+    "unit": "UN",
+    "notes": "Exemplo inicial. Substitua conforme catálogo oficial.",
+    "active": true,
+    "minMaxByLocation": {
+      "loc-almox": {"minQty": 5, "maxQty": 50, "reorderPoint": 10},
+      "loc-plasma": {"minQty": 2, "maxQty": 20, "reorderPoint": 5},
+      "loc-manut": {"minQty": 1, "maxQty": 10, "reorderPoint": 3}
+    }
+  },
+  {
+    "id": "cons-220898",
+    "partNumber": "220898",
+    "name": "Nozzle",
+    "category": "NOZZLE",
+    "materialApplication": "Stainless",
+    "amperageRange": "130A",
+    "compatibleTorch": "HPR260XD / HPRXD",
+    "imageUrl": "https://images.hypertherm.com/consumables/nozzle-illustration.png",
+    "imageLocalPath": "",
+    "unit": "UN",
+    "notes": "Exemplo inicial. Substitua conforme catálogo oficial.",
+    "active": true,
+    "minMaxByLocation": {
+      "loc-almox": {"minQty": 5, "maxQty": 50, "reorderPoint": 10},
+      "loc-plasma": {"minQty": 2, "maxQty": 20, "reorderPoint": 5},
+      "loc-manut": {"minQty": 1, "maxQty": 10, "reorderPoint": 3}
+    }
+  }
+]

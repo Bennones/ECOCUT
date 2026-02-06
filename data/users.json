@@ -1,0 +1,4 @@
+[
+  {"id":"u-admin","username":"admin","password":"admin","role":"admin"},
+  {"id":"u-operator","username":"operador","password":"operador","role":"operator"}
+]

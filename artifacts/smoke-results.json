@@ -1,0 +1,149 @@
+{
+  "steps": [
+    {
+      "name": "login",
+      "status": 200,
+      "sample": {
+        "token": "eyJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwidHMiOjE3NzA0MTE3NDQ3Nzh9.tw8w0LZS_G3wvp42dsm5Jp0DxPaRLe7SLSvQyA_KOCM",
+        "role": "admin"
+      }
+    },
+    {
+      "name": "createConsumable",
+      "status": 201,
+      "sample": {
+        "id": "d1559770-ce59-43f6-833c-5c5f4d7f87ed",
+        "partNumber": "SMK-1770411744789",
+        "name": "Smoke Test",
+        "category": "OTHER",
+        "materialApplication": "",
+        "amperageRange": "",
+        "compatibleTorch": "HPR260XD / HPRXD",
+        "imageUrl": "",
+        "imageLocalPath": "",
+        "unit": "UN",
+        "notes": "",
+        "active": true,
+        "minMaxByLocation": {}
+      }
+    },
+    {
+      "name": "movementIn",
+      "status": 201,
+      "sample": {
+        "id": "68749e03-9391-4d22-9c87-4d6d841d8c25",
+        "consumableId": "d1559770-ce59-43f6-833c-5c5f4d7f87ed",
+        "locationId": "loc-almox",
+        "type": "IN",
+        "qty": 5,
+        "unitCost": null,
+        "reference": "SMOKE-IN",
+        "machineId": null,
+        "createdAt": "2026-02-06T21:02:24.798Z",
+        "createdBy": "admin"
+      }
+    },
+    {
+      "name": "movementOut",
+      "status": 201,
+      "sample": {
+        "id": "8ed2342f-383f-490a-b982-81fe2e1e84a1",
+        "consumableId": "d1559770-ce59-43f6-833c-5c5f4d7f87ed",
+        "locationId": "loc-almox",
+        "type": "OUT",
+        "qty": 2,
+        "unitCost": null,
+        "reference": "SMOKE-OUT",
+        "machineId": null,
+        "createdAt": "2026-02-06T21:02:24.802Z",
+        "createdBy": "admin"
+      }
+    },
+    {
+      "name": "balances",
+      "status": 200,
+      "sample": {
+        "consumable": {
+          "id": "cons-220764",
+          "partNumber": "220764",
+          "name": "Shield",
+          "category": "SHIELD",
+          "materialApplication": "Mild Steel",
+          "amperageRange": "260A",
+          "compatibleTorch": "HPR260XD / HPRXD",
+          "imageUrl": "https://images.hypertherm.com/consumables/shield-illustration.png",
+          "imageLocalPath": "",
+          "unit": "UN",
+          "notes": "Exemplo inicial. Substitua conforme catálogo oficial.",
+          "active": true,
+          "minMaxByLocation": {
+            "loc-almox": {
+              "minQty": 5,
+              "maxQty": 50,
+              "reorderPoint": 10
+            },
+            "loc-plasma": {
+              "minQty": 2,
+              "maxQty": 20,
+              "reorderPoint": 5
+            },
+            "loc-manut": {
+              "minQty": 1,
+              "maxQty": 10,
+              "reorderPoint": 3
+            }
+          }
+        },
+        "locations": [
+          {
+            "location": {
+              "id": "loc-almox",
+              "name": "Almoxarifado"
+            },
+            "balance": 0,
+            "thresholds": {
+              "minQty": 5,
+              "maxQty": 50,
+              "reorderPoint": 10
+            }
+          },
+          {
+            "location": {
+              "id": "loc-plasma",
+              "name": "Célula Plasma"
+            },
+            "balance": 0,
+            "thresholds": {
+              "minQty": 2,
+              "maxQty": 20,
+              "reorderPoint": 5
+            }
+          },
+          {
+            "location": {
+              "id": "loc-manut",
+              "name": "Manutenção"
+            },
+            "balance": 0,
+            "thresholds": {
+              "minQty": 1,
+              "maxQty": 10,
+              "reorderPoint": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "stockReport",
+      "status": 200,
+      "sample": [
+        "partNumber,name,category,balances",
+        "\"220764\",\"Shield\",\"SHIELD\",\"Almoxarifado: 0 | Célula Plasma: 0 | Manutenção: 0\"",
+        "\"220354\",\"Nozzle\",\"NOZZLE\",\"Almoxarifado: 0 | Célula Plasma: 0 | Manutenção: 0\"",
+        "\"220898\",\"Nozzle\",\"NOZZLE\",\"Almoxarifado: 0 | Célula Plasma: 0 | Manutenção: 0\"",
+        "\"SMK-1770411744789\",\"Smoke Test\",\"OTHER\",\"Almoxarifado: 3 | Célula Plasma: 0 | Manutenção: 0\""
+      ]
+    }
+  ]
+}
