@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECOCUT HPR260XD | Controle de Estoque</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">EC</div>
+          <div>
+            <p class="muted">Controle de Estoque</p>
+            <h1>HPR260XD</h1>
+          </div>
+        </div>
+        <nav class="menu">
+          <button data-view="dashboard" class="active">Dashboard</button>
+          <button data-view="catalog">Catálogo</button>
+          <button data-view="stock">Estoque</button>
+          <button data-view="movements">Movimentações</button>
+          <button data-view="import">Importação CSV</button>
+        </nav>
+        <button class="logout" id="logout">Sair</button>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="muted">Operação Industrial</p>
+            <h2 id="view-title">Dashboard</h2>
+          </div>
+          <div class="pill">Controle profissional de consumíveis</div>
+        </header>
+
+        <section id="login-view" class="view hidden">
+          <div class="card login">
+            <h3>Entrar</h3>
+            <p class="muted">Acesse com usuário e senha.</p>
+            <label>
+              Usuário
+              <input id="login-user" placeholder="admin" />
+            </label>
+            <label>
+              Senha
+              <input id="login-pass" type="password" placeholder="admin" />
+            </label>
+            <button id="login-btn" class="primary">Entrar</button>
+            <p class="muted small">Usuários padrão: admin/admin e operador/operador.</p>
+            <p id="login-error" class="error"></p>
+          </div>
+        </section>
+
+        <section id="dashboard" class="view">
+          <div class="grid three">
+            <div class="card">
+              <p class="muted">Itens cadastrados</p>
+              <h3 id="dash-total">0</h3>
+            </div>
+            <div class="card">
+              <p class="muted">Alertas de mínimo</p>
+              <h3 id="dash-alerts">0</h3>
+            </div>
+            <div class="card">
+              <p class="muted">Movimentações recentes</p>
+              <h3 id="dash-moves">0</h3>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="card">
+              <div class="card-header">
+                <h4>Alertas de reposição</h4>
+                <span class="tag warn">Abaixo do mínimo</span>
+              </div>
+              <div id="alert-list" class="stack"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h4>Últimas movimentações</h4>
+                <span class="tag">Últimos registros</span>
+              </div>
+              <div id="recent-moves" class="stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="catalog" class="view hidden">
+          <div class="toolbar">
+            <div>
+              <h3>Catálogo de Consumíveis</h3>
+              <p class="muted">Busca por código, descrição, tipo ou amperagem.</p>
+            </div>
+            <div class="filters">
+              <input id="catalog-search" placeholder="Buscar consumível" />
+              <select id="catalog-category">
+                <option value="">Todas categorias</option>
+                <option>NOZZLE</option>
+                <option>ELECTRODE</option>
+                <option>SHIELD</option>
+                <option>SHIELD_CAP</option>
+                <option>SWIRL_RING</option>
+                <option>RETAINING_CAP</option>
+                <option>WATER_TUBE</option>
+                <option>CARTRIDGE</option>
+                <option>KIT</option>
+                <option>OTHER</option>
+              </select>
+            </div>
+          </div>
+          <div id="catalog-grid" class="grid cards"></div>
+        </section>
+
+        <section id="detail" class="view hidden">
+          <div class="grid two">
+            <div class="card">
+              <div class="detail">
+                <img id="detail-image" alt="Imagem consumível" />
+                <div>
+                  <p class="muted" id="detail-category"></p>
+                  <h3 id="detail-part"></h3>
+                  <p id="detail-name"></p>
+                  <div class="meta">
+                    <p><strong>Aplicação:</strong> <span id="detail-app"></span></p>
+                    <p><strong>Amperagem:</strong> <span id="detail-amp"></span></p>
+                    <p><strong>Tocha:</strong> <span id="detail-torch"></span></p>
+                    <p><strong>Observações:</strong> <span id="detail-notes"></span></p>
+                  </div>
+                </div>
+              </div>
+              <div class="upload">
+                <label>
+                  Trocar imagem
+                  <input id="image-upload" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" />
+                </label>
+                <button id="image-submit" class="ghost">Enviar imagem</button>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Movimentar estoque</h4>
+              <label>
+                Localização
+                <select id="move-location"></select>
+              </label>
+              <label>
+                Tipo
+                <select id="move-type">
+                  <option value="IN">Entrada</option>
+                  <option value="OUT">Saída</option>
+                  <option value="ADJUST">Ajuste</option>
+                </select>
+              </label>
+              <label>
+                Quantidade
+                <input id="move-qty" type="number" value="1" />
+              </label>
+              <label>
+                Referência
+                <input id="move-ref" placeholder="NF/OS/OP" />
+              </label>
+              <button id="move-submit" class="primary">Registrar</button>
+              <p id="move-error" class="error"></p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="card">
+              <h4>Saldo por localização</h4>
+              <div id="detail-balances" class="stack"></div>
+            </div>
+            <div class="card">
+              <h4>Histórico recente</h4>
+              <div id="detail-history" class="stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="stock" class="view hidden">
+          <h3>Estoque por localização</h3>
+          <p class="muted">Visão consolidada de saldos e mínimos.</p>
+          <div id="stock-list" class="stack"></div>
+        </section>
+
+        <section id="movements" class="view hidden">
+          <div class="toolbar">
+            <div>
+              <h3>Movimentações</h3>
+              <p class="muted">Kardex de entradas, saídas e ajustes.</p>
+            </div>
+            <div class="filters">
+              <button id="export-moves" class="ghost">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="card">
+            <div id="movements-table" class="table"></div>
+          </div>
+        </section>
+
+        <section id="import" class="view hidden">
+          <div class="card">
+            <h3>Importação CSV</h3>
+            <p class="muted">Carregue a lista completa de consumíveis.</p>
+            <textarea id="csv-input" rows="6" placeholder="Cole o CSV aqui"></textarea>
+            <div class="actions">
+              <button id="csv-preview" class="ghost">Preview</button>
+              <button id="csv-upload" class="primary">Importar</button>
+            </div>
+            <div id="csv-preview-table" class="table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

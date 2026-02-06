@@ -1,0 +1,11 @@
+{
+  "blockNegativeStock": true,
+  "locations": [
+    {"id":"loc-almox","name":"Almoxarifado"},
+    {"id":"loc-plasma","name":"Célula Plasma"},
+    {"id":"loc-manut","name":"Manutenção"}
+  ],
+  "machines": [
+    {"id":"machine-1","name":"Plasma 01","model":"HPR260XD","notes":"Linha principal"}
+  ]
+}

@@ -1,0 +1,4 @@
+partNumber,category,name,amperageRange,materialApplication,imageUrl,imagePath,notes
+220764,SHIELD,Shield,260A,Mild Steel,https://images.hypertherm.com/consumables/shield-illustration.png,,Exemplo inicial
+220354,NOZZLE,Nozzle,260A,Mild Steel,https://images.hypertherm.com/consumables/nozzle-illustration.png,,Exemplo inicial
+220898,NOZZLE,Nozzle,130A,Stainless,https://images.hypertherm.com/consumables/nozzle-illustration.png,,Exemplo inicial
